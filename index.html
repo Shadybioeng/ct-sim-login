@@ -177,10 +177,36 @@ async function openApp(k, p){
   const html = await data.text();
   sb.from("access_log").insert({ user_id: p.id, app: k }).then(() => {});
   sb.from("profiles").update({ last_login: new Date().toISOString() }).eq("id", p.id).then(() => {});
-  if (want !== k) history.replaceState(null, "", "?app=" + k + location.hash);
+  /* from the menu: add a history step, so the browser Back button returns to the menu */
+  if (want !== k) history.pushState(null, "", "?app=" + k + location.hash);
   /* the Challenge reads these to fill in the participant's details */
   window.CT_USER = { name: p.full_name, email: p.email, country: p.country, role: p.job };
   document.open(); document.write(html); document.close();
+  addMenuButton();
+  window.addEventListener("popstate", () => location.reload());
+}
+/* small button in the corner of every tool: back to the list of tools */
+function addMenuButton(){
+  const put = () => {
+    if (document.getElementById("ctgate-home")) return;
+    const b = document.createElement("a");
+    b.id = "ctgate-home";
+    b.href = location.pathname;
+    b.textContent = L === "ar" ? "☰ الأدوات" : "☰ Tools";
+    b.title = L === "ar" ? "العودة إلى قائمة الأدوات" : "Back to the list of tools";
+    b.setAttribute("aria-label", b.title);
+    b.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:2147483647;height:34px;min-width:34px;padding:0 10px;display:flex;align-items:center;gap:6px;border-radius:999px;background:#0f6e78;color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25);opacity:.75;direction:ltr;white-space:nowrap;overflow:hidden";
+    const lab = b.textContent; b.textContent = "☰";
+    b.onmouseenter = () => { b.style.opacity = "1"; b.textContent = lab; };
+    b.onmouseleave = () => { b.style.opacity = ".75"; b.textContent = "☰"; };
+    b.onclick = ev => { ev.preventDefault();
+      if (new URLSearchParams(location.search).get("app") === "challenge" && !confirm(L === "ar" ? "العودة إلى قائمة الأدوات؟ يُحفظ تقدّمك في الاختبار، ويمكنك المتابعة لاحقاً." : "Go back to the list of tools? Your progress in the test is saved and you can continue later.")) return;
+      location.href = location.pathname; };
+    (document.body || document.documentElement).appendChild(b);
+    const st = document.createElement("style"); st.textContent = "@media print{#ctgate-home{display:none!important}}"; document.head && document.head.appendChild(st);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+  setTimeout(put, 1500);
 }
 
 async function route(){
