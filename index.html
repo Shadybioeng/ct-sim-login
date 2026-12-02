@@ -133,7 +133,7 @@ function vCode(){ view = vCode;
 }
 /* ---- 3. profile (first time only) ---- */
 function vProfile(user){ view = () => vProfile(user);
-  const J = tr("jobs");
+  const J = T[L].jobs || T.en.jobs;
   card.innerHTML = head(tr("prof"), tr("profsub")) + `<form id="f">
    <label for="nm">${tr("name")} *</label><input id="nm" required maxlength="80" autocomplete="name">
    <label for="co">${tr("country")} *</label><input id="co" required maxlength="60" autocomplete="country-name">
