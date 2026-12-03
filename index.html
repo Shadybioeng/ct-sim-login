@@ -68,7 +68,7 @@ const T = {
     pend:"Request received", pendp:"Thank you, {n}. The tools are not public until the research is published, so each account is approved by the study team. You will be able to sign in as soon as your account is approved.", recheck:"Check again", stillp:"Not approved yet.",
     pick:"Choose a tool", hi:"Signed in as {e}", out:"Sign out", loading:"Loading {a}…", loadfail:"The tool could not be loaded: {m}",
     notset:"This page is not set up yet (Supabase address missing).",
-    foot:"Educational tools only; not for clinical or regulatory use. · Idea and design: Dr Shady Alkhazzam · Scientific advisor/Clinical input: Prof. Mannudeep K. Kalra · Shadybioeng@gmail.com" },
+    foot:"Educational tools only; not for clinical or regulatory use. · Conceptualized, Designed & Developed by Dr Shady Alkhazzam and Prof. Mannudeep K. Kalra · Shadybioeng@gmail.com" },
   ar: { title:"محاكيات الـ CT", sub:"سجّل الدخول ببريدك الإلكتروني. نرسل لك رمزاً من 6 أرقام، ولا حاجة إلى كلمة سر.",
     email:"البريد الإلكتروني", send:"أرسل لي الرمز", sending:"جارٍ الإرسال…", code:"أدخل الرمز المكوّن من 6 أرقام المرسل إلى {e}. إن لم يصل خلال دقيقة، فافحص مجلد الرسائل غير المرغوب فيها (Spam).", verify:"دخول", checking:"جارٍ التحقق…",
     resend:"أرسل رمزاً جديداً", other:"استخدم بريداً آخر", badmail:"أدخل بريداً إلكترونياً صحيحاً.", badcode:"الرمز خاطئ أو انتهت صلاحيته. اطلب رمزاً جديداً.",
@@ -79,7 +79,7 @@ const T = {
     pend:"وصل طلبك", pendp:"شكراً لك يا {n}. الأدوات ليست عامة حتى نشر البحث، لذلك يوافق فريق الدراسة على كل حساب. ستتمكن من الدخول فور الموافقة على حسابك.", recheck:"تحقق مرة أخرى", stillp:"لم تتم الموافقة بعد.",
     pick:"اختر الأداة", hi:"دخلت باسم {e}", out:"تسجيل الخروج", loading:"جارٍ تحميل {a}…", loadfail:"تعذّر تحميل الأداة: {m}",
     notset:"هذه الصفحة غير مُعدّة بعد (عنوان Supabase غير موجود).",
-    foot:"أدوات تعليمية فقط؛ ليست للاستخدام السريري أو التنظيمي. · فكرة وتصميم: د. شادي الخزام · المستشار العلمي/المدخلات السريرية: Prof. Mannudeep K. Kalra · Shadybioeng@gmail.com" }
+    foot:"أدوات تعليمية فقط؛ ليست للاستخدام السريري أو التنظيمي. · الفكرة والتصميم والتطوير: د. شادي الخزام وأ.د. مانوديب ك. كالرا · Shadybioeng@gmail.com" }
 };
 let L = (() => { try { return localStorage.getItem("ctgate-lang") || ((navigator.language||"").startsWith("ar") ? "ar" : "en"); } catch(e) { return "en"; } })();
 const tr = (k, p={}) => String(T[L][k] ?? T.en[k]).replace(/\{(\w+)\}/g, (m, x) => p[x] ?? m);
